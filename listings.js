@@ -8,9 +8,14 @@ const safeFilePath = value => {
   const path=String(value||'').trim();
   return path && !/^(javascript:|data:|vbscript:)/i.test(path) ? path : '';
 };
+const contentSlug = item => {
+  const supplied=String(item.slug||'').trim();
+  if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(supplied)) return supplied.toLowerCase();
+  return `${String(item.date||'content').trim()}-${String(item.title||'untitled').trim()}`;
+};
 const listingSettings = {
-  activity:{source:'data/activities.json',category:'category',title:'title',search:['title','summary','body','category'],headers:['번호','분류','제목','등록일'],empty:'등록된 활동 소식이 없습니다.',link:item=>`activity.html?slug=${encodeURIComponent(item.slug||'')}`},
-  post:{source:'data/posts.json',category:'category',title:'title',search:['title','body','category','author'],headers:['번호','분류','제목','작성자','등록일'],empty:'등록된 게시글이 없습니다.',link:item=>`post.html?slug=${encodeURIComponent(item.slug||'')}`},
+  activity:{source:'data/activities.json',category:'category',title:'title',search:['title','summary','body','category'],headers:['번호','분류','제목','등록일'],empty:'등록된 활동 소식이 없습니다.',link:item=>`activity.html?slug=${encodeURIComponent(contentSlug(item))}`},
+  post:{source:'data/posts.json',category:'category',title:'title',search:['title','body','category','author'],headers:['번호','분류','제목','작성자','등록일'],empty:'등록된 게시글이 없습니다.',link:item=>`post.html?slug=${encodeURIComponent(contentSlug(item))}`},
   material:{source:'data/materials.json',category:null,title:'title',search:['title','description'],headers:['번호','자료명','설명','등록일','파일'],empty:'등록된 공개 자료가 없습니다.'}
 };
 function listingRow(kind,item,number){
@@ -67,7 +72,7 @@ async function renderPostArticle(){
   const slug=new URLSearchParams(location.search).get('slug');
   try{
     const response=await fetch('data/posts.json',{cache:'no-store'});if(!response.ok)throw new Error();
-    const items=await response.json(),post=(Array.isArray(items)?items:[]).find(item=>String(item.slug||'')===slug);
+    const items=await response.json(),post=(Array.isArray(items)?items:[]).find(item=>contentSlug(item)===slug||String(item.slug||'')===slug);
     if(!post){root.innerHTML='<div class="empty-content"><span>記</span><strong>글을 찾을 수 없습니다.</strong><p>글이 삭제되었거나 주소를 확인해 주세요.</p></div>';return;}
     document.title=`${post.title||'게시판'} | 여순사건광양유족회`;
     document.querySelector('#post-title').textContent=post.title||'게시판';

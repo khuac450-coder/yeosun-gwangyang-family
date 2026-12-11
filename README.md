@@ -1,0 +1,10 @@
+# 여순사건광양유족회 홈페이지
+
+공식 홈페이지와 공개 게시판, 자료실을 운영합니다.
+
+- 홈페이지: https://khuac450-coder.github.io/yeosun-gwangyang-family/
+- 게시판: /board.html
+- 자료실: /materials.html
+- 운영자 메뉴: /admin.html
+
+게시글과 업로드 파일은 공개됩니다. 민감한 개인정보나 공개 동의가 없는 자료는 등록하지 마세요.

@@ -52,6 +52,10 @@ content:
     path: data/posts.json
     list: true
     fields:
+      - name: slug
+        label: 글 주소 (영문 또는 숫자)
+        type: string
+        required: true
       - name: title
         label: 제목
         type: string
@@ -99,4 +103,6 @@ content:
         type: file
         options:
           media: documents
+
+
 

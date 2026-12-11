@@ -7,6 +7,10 @@ const attachmentLink = path => {
   const value = String(path || '').trim();
   return value && !/^(javascript:|data:|vbscript:)/i.test(value) ? value : '';
 };
+const activitySlug = item => {
+  const supplied=String(item.slug||'').trim();
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(supplied) ? supplied.toLowerCase() : `${String(item.date||'activity').trim()}-${String(item.title||'untitled').trim()}`;
+};
 async function getActivities() {
   const response = await fetch('data/activities.json', {cache:'no-store'});
   if (!response.ok) throw new Error('활동 소식을 불러오지 못했습니다.');
@@ -14,7 +18,7 @@ async function getActivities() {
   return Array.isArray(items) ? items.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))) : [];
 }
 function activityCard(item) {
-  const slug = String(item.slug || '');
+  const slug = activitySlug(item);
   const href = `activity.html?slug=${encodeURIComponent(slug)}`;
   return `<article class="activity-card"><a class="activity-card-link" href="${href}"><span class="activity-meta"><span>${htmlSafe(item.category || '활동 소식')}</span><time>${activityDate(item.date)}</time></span><h2>${htmlSafe(item.title || '제목 없음')}</h2><p>${htmlSafe(item.summary || item.body || '').slice(0,180)}</p><span class="activity-read">자세히 읽기 <b aria-hidden="true">→</b></span></a></article>`;
 }
@@ -30,7 +34,7 @@ async function renderActivityArticle() {
   const slug=new URLSearchParams(location.search).get('slug');
   try {
     const items=await getActivities();
-    const item=items.find(entry=>String(entry.slug||'')===slug);
+    const item=items.find(entry=>activitySlug(entry)===slug||String(entry.slug||'')===slug);
     if(!item){root.innerHTML='<div class="empty-content"><span>記</span><strong>글을 찾을 수 없습니다.</strong><p>글이 삭제되었거나 주소를 확인해 주세요.</p></div>';return;}
     document.title=`${item.title || '활동 소식'} | 여순사건광양유족회`;
     document.querySelector('#activity-title').textContent=item.title || '활동 소식';

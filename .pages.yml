@@ -1,0 +1,64 @@
+media:
+  - name: documents
+    label: 자료 파일
+    input: uploads
+    output: uploads
+    extensions: [pdf, jpg, jpeg, png, webp, docx, xlsx, pptx]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: posts
+    label: 게시판 글
+    type: file
+    path: data/posts.json
+    list: true
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 게시일
+        type: date
+        required: true
+      - name: category
+        label: 분류
+        type: select
+        options:
+          values: [공지, 활동 소식, 추모와 기억]
+      - name: author
+        label: 작성자 표시
+        type: string
+      - name: body
+        label: 내용
+        type: text
+        required: true
+      - name: attachment
+        label: 첨부 자료
+        type: file
+        options:
+          media: documents
+  - name: materials
+    label: 자료실 목록
+    type: file
+    path: data/materials.json
+    list: true
+    fields:
+      - name: title
+        label: 자료 제목
+        type: string
+        required: true
+      - name: date
+        label: 게시일
+        type: date
+        required: true
+      - name: description
+        label: 설명
+        type: text
+      - name: file
+        label: 공개 자료 파일
+        type: file
+        options:
+          media: documents
+

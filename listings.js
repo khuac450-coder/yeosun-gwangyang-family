@@ -46,7 +46,10 @@ async function setupListing(root){
       if(selected&&String(item[settings.category]||'')!==selected)return false;
       if(!term)return true;
       return settings.search.some(key=>String(item[key]||'').toLocaleLowerCase('ko-KR').includes(term));
-    }).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+    }).slice().sort((a,b)=>{
+      const dateOrder=String(a.date||'').localeCompare(String(b.date||''));
+      return kind==='post'?dateOrder:-dateOrder;
+    });
   };
   const draw=()=>{
     const items=filtered(), pageSize=10, totalPages=Math.max(1,Math.ceil(items.length/pageSize));

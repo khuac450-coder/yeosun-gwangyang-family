@@ -8,6 +8,44 @@ media:
     maxsize: 20MB
 
 content:
+  - name: activities
+    label: 활동 소식
+    type: file
+    path: data/activities.json
+    list: true
+    fields:
+      - name: slug
+        label: 글 주소 (영문 또는 숫자)
+        type: string
+        required: true
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 게시일
+        type: date
+        required: true
+      - name: category
+        label: 소식 분류
+        type: select
+        options:
+          values: [활동 소식, 공지, 추모 행사, 기록 활동]
+      - name: summary
+        label: 목록 요약
+        type: text
+      - name: body
+        label: 본문
+        type: text
+        required: true
+      - name: author
+        label: 작성자 표시
+        type: string
+      - name: attachment
+        label: 첨부 파일
+        type: file
+        options:
+          media: documents
   - name: posts
     label: 게시판 글
     type: file

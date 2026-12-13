@@ -103,6 +103,29 @@ content:
         type: file
         options:
           media: documents
+  - name: photos
+    label: 사진자료
+    type: file
+    path: data/photos.json
+    list: true
+    fields:
+      - name: title
+        label: 사진 제목
+        type: string
+        required: true
+      - name: date
+        label: 게시일
+        type: date
+        required: true
+      - name: description
+        label: 사진 설명
+        type: text
+      - name: image
+        label: 사진 파일
+        type: file
+        required: true
+        options:
+          media: documents
 
 
 

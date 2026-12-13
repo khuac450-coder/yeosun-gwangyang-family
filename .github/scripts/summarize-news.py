@@ -44,9 +44,9 @@ def summarize(article):
 
 def main():
     if not WORKER_URL or not WORKER_TOKEN:
-        print("NEWS_SUMMARY_WORKER_URL 또는 NEWS_SUMMARY_WORKER_TOKEN 비밀값이 설정되지 않았습니다.")
-        print("설정을 마친 뒤 Actions에서 '10.19 뉴스 AI 자동 요약'을 수동 실행하면 비어 있는 요약을 처리할 수 있습니다.")
-        return
+        print("오류: NEWS_SUMMARY_WORKER_URL 또는 NEWS_SUMMARY_WORKER_TOKEN 비밀값이 설정되지 않았습니다.")
+        print("Cloudflare Worker 배포와 GitHub Actions 비밀값 설정 후 워크플로를 다시 실행해 주세요.")
+        sys.exit(1)
     if not WORKER_URL.startswith("https://"):
         print("NEWS_SUMMARY_WORKER_URL은 https 주소여야 합니다.")
         sys.exit(1)

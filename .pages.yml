@@ -8,6 +8,60 @@ media:
     maxsize: 20MB
 
 content:
+  - name: yeosun_news
+    label: 10·19뉴스 기록
+    type: file
+    path: data/yeosun-news.json
+    list: true
+    fields:
+      - name: slug
+        label: 글 주소 (영문 또는 숫자)
+        type: string
+        required: true
+      - name: title
+        label: 기사 제목
+        type: string
+        required: true
+      - name: date
+        label: 보도일
+        type: date
+        required: true
+      - name: publisher
+        label: 언론사
+        type: string
+        required: true
+      - name: sourceUrl
+        label: 기사 원문 주소
+        type: string
+      - name: summary
+        label: 목록 요약
+        type: text
+      - name: body
+        label: 기록·소개 내용
+        type: text
+      - name: attachment
+        label: 첨부 자료
+        type: file
+        options:
+          media: documents
+      - name: relatedNews
+        label: 관련 뉴스 목록
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: 관련 기사 제목
+            type: string
+            required: true
+          - name: publisher
+            label: 언론사
+            type: string
+          - name: date
+            label: 보도일
+            type: date
+          - name: url
+            label: 기사 원문 주소
+            type: string
   - name: activities
     label: 활동 소식
     type: file

@@ -6,7 +6,21 @@
     "publisher": "전남일보",
     "sourceUrl": "https://v.daum.net/v/20261211182808992",
     "summary": "\n",
-    "body": "https://v.daum.net/v/20261211182808992\n",
-    "aiSummary": false
+    "body": "\n",
+    "aiSummary": false,
+    "relatedNews": [
+      {
+        "title": "대법 “소멸시효 지난 여순사건 유족도 국가배상 청구 가능”",
+        "publisher": "서울경제",
+        "date": "2026-11-22",
+        "url": "https://v.daum.net/v/20261122090203399"
+      },
+      {
+        "title": "대법 “소멸시효 지난 여순사건 유족도 국가배상 청구 가능”",
+        "publisher": "서울경제",
+        "date": "2026-12-13",
+        "url": "https://v.daum.net/v/20261122090203399"
+      }
+    ]
   }
 ]

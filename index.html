@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -34,31 +34,40 @@
   <main id="main">
     <section class="hero home-hero" id="top" aria-labelledby="hero-title">
       <div class="hero-grain" aria-hidden="true"></div><div class="hero-orbit" aria-hidden="true"><span>10·19</span></div>
-      <div class="hero-content">
-        <p class="eyebrow"><span></span> YEOSUN · GWANGYANG · 10.19</p>
-        <h1 id="hero-title">기억을 잇고,<br><em>진실을 기록합니다.</em></h1>
-        <p class="hero-intro">여순사건의 아픔을 기억하고 희생자와 유족의 이야기를 기록하며<br class="desktop-only"> 더 나은 내일을 향해 함께 걷습니다.</p>
-        <a class="button button-light" href="history.html">사건과 기억 살펴보기 <span aria-hidden="true">↗</span></a>
+      <div class="home-slides" id="home-slides" aria-live="polite">
+        <article class="home-slide is-active">
+          <div class="hero-content"><p class="eyebrow"><span></span> YEOSUN · GWANGYANG · 10.19</p><h1 id="hero-title">기억을 잇고,<br><em>진실을 기록합니다.</em></h1><p class="hero-intro">여순사건의 아픔을 기억하고 희생자와 유족의 이야기를 기록하며<br class="desktop-only"> 더 나은 내일을 향해 함께 걷습니다.</p><a class="button button-light" href="history.html">사건과 기억 살펴보기 <span aria-hidden="true">↗</span></a></div>
+        </article>
       </div>
       <div class="hero-side-note" aria-hidden="true"><span>記</span><i></i>광양의 기억을 잇다</div>
-      <div class="hero-bottom"><span>여순사건광양유족회</span><span>기억은 이어지고, 진실은 기록됩니다</span></div>
+      <div class="hero-bottom"><span>여순사건광양유족회</span><div class="hero-controls" aria-label="주요 소식 슬라이드 제어"><button type="button" data-slide-prev aria-label="이전 소식">←</button><span data-slide-count>01 / 01</span><button type="button" data-slide-toggle aria-label="자동 넘김 일시 정지">Ⅱ</button><button type="button" data-slide-next aria-label="다음 소식">→</button></div></div>
     </section>
 
     <nav class="quick-links section-wrap" aria-label="빠른 메뉴">
-      <a href="activities.html"><span class="quick-icon">01</span><span><small>NEWS</small><strong>활동 소식</strong></span><b aria-hidden="true">↗</b></a>
-      <a href="board.html"><span class="quick-icon">02</span><span><small>COMMUNITY</small><strong>게시판</strong></span><b aria-hidden="true">↗</b></a>
+      <a href="board.html"><span class="quick-icon">01</span><span><small>NOTICE</small><strong>공지사항</strong></span><b aria-hidden="true">↗</b></a>
+      <a href="#home-calendar"><span class="quick-icon">02</span><span><small>SCHEDULE</small><strong>활동 달력</strong></span><b aria-hidden="true">↘</b></a>
       <a href="materials.html"><span class="quick-icon">03</span><span><small>ARCHIVE</small><strong>자료실</strong></span><b aria-hidden="true">↗</b></a>
-      <a href="history.html"><span class="quick-icon">04</span><span><small>HISTORY</small><strong>사건과 기억</strong></span><b aria-hidden="true">↗</b></a>
+      <a href="activities.html"><span class="quick-icon">04</span><span><small>NEWS</small><strong>활동 소식</strong></span><b aria-hidden="true">↗</b></a>
     </nav>
 
     <section class="home-board section-wrap" aria-labelledby="home-board-title">
       <div class="home-section-heading"><div><p class="eyebrow dark">NEWS & ARCHIVE</p><h2 id="home-board-title">유족회 소식과 기록</h2><p>관리자가 등록한 소식과 공개 자료를 확인하실 수 있습니다.</p></div><a class="text-link" href="activities.html">전체 소식 보기 <span aria-hidden="true">↗</span></a></div>
       <div class="home-card-grid">
+        <section class="home-feed" aria-labelledby="feed-posts-title"><header><div><span class="feed-kicker">NOTICE</span><h3 id="feed-posts-title">공지사항</h3></div><a href="board.html" aria-label="공지사항 전체 보기">더 보기 <span aria-hidden="true">↗</span></a></header><div class="home-feed-list" id="home-posts" data-home-feed="post" aria-live="polite"><p class="feed-placeholder">게시글을 불러오는 중입니다.</p></div></section>
         <section class="home-feed" aria-labelledby="feed-activities-title"><header><div><span class="feed-kicker">NEWS</span><h3 id="feed-activities-title">활동 소식</h3></div><a href="activities.html" aria-label="활동 소식 전체 보기">더 보기 <span aria-hidden="true">↗</span></a></header><div class="home-feed-list" id="home-activities" data-home-feed="activity" aria-live="polite"><p class="feed-placeholder">활동 소식을 불러오는 중입니다.</p></div></section>
-        <section class="home-feed" aria-labelledby="feed-board-title"><header><div><span class="feed-kicker">COMMUNITY</span><h3 id="feed-board-title">게시판</h3></div><a href="board.html" aria-label="게시판 전체 보기">더 보기 <span aria-hidden="true">↗</span></a></header><div class="home-feed-list" id="home-posts" data-home-feed="post" aria-live="polite"><p class="feed-placeholder">게시글을 불러오는 중입니다.</p></div></section>
         <section class="home-feed" aria-labelledby="feed-materials-title"><header><div><span class="feed-kicker">ARCHIVE</span><h3 id="feed-materials-title">자료실</h3></div><a href="materials.html" aria-label="자료실 전체 보기">더 보기 <span aria-hidden="true">↗</span></a></header><div class="home-feed-list" id="home-materials" data-home-feed="material" aria-live="polite"><p class="feed-placeholder">자료를 불러오는 중입니다.</p></div></section>
       </div>
     </section>
+
+    <section class="home-calendar-band" id="home-calendar" aria-labelledby="calendar-title">
+      <div class="home-calendar-inner">
+        <div class="calendar-intro"><p class="eyebrow dark">ACTIVITY CALENDAR</p><h2 id="calendar-title">기억을 이어가는<br>활동 달력</h2><p>달력에는 등록된 활동 소식의 게시일을 표시합니다.<br>행사 일정은 게시글에서 별도로 확인해 주세요.</p><a class="text-link" href="activities.html">활동 소식 전체 보기 <span aria-hidden="true">↗</span></a></div>
+        <div class="calendar-widget" aria-label="활동 소식 달력"><div class="calendar-heading"><button type="button" data-calendar-prev aria-label="이전 달">←</button><h3 data-calendar-month></h3><button type="button" data-calendar-next aria-label="다음 달">→</button></div><div class="calendar-grid" role="grid" aria-label="월간 달력"><div class="calendar-weekday">일</div><div class="calendar-weekday">월</div><div class="calendar-weekday">화</div><div class="calendar-weekday">수</div><div class="calendar-weekday">목</div><div class="calendar-weekday">금</div><div class="calendar-weekday">토</div><div class="calendar-days" data-calendar-days></div></div><p class="calendar-legend"><i aria-hidden="true"></i> 활동 소식 등록일</p></div>
+        <aside class="calendar-events"><h3>선택한 날짜의 소식</h3><p class="calendar-selected-date" data-calendar-selected></p><div data-calendar-events><p class="feed-empty">달력에서 날짜를 선택해 주세요.</p></div></aside>
+      </div>
+    </section>
+
+    <section class="related section-wrap" aria-labelledby="related-title"><div><p class="eyebrow dark">RELATED LINKS</p><h2 id="related-title">함께 살펴볼 공식 정보</h2><p>사건과 지원에 관한 공식 안내를 연결합니다.</p></div><div class="related-links"><a href="https://www.yeosun1019.go.kr/" target="_blank" rel="noopener"><span>여수·순천 10·19사건위원회</span><b aria-hidden="true">↗</b></a><a href="https://www.law.go.kr/법령/여순사건법" target="_blank" rel="noopener"><span>여수·순천 10·19사건 특별법</span><b aria-hidden="true">↗</b></a><a href="support.html"><span>유족 지원 안내</span><b aria-hidden="true">↗</b></a></div></section>
 
     <section class="intro section-wrap" id="about">
       <div class="section-label"><span>01</span><span>ABOUT</span></div>
@@ -79,7 +88,7 @@
 
   <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">光</span><span class="brand-copy"><strong>여순사건광양유족회</strong><small>기억을 잇고, 함께 회복합니다</small></span></a><div class="footer-note"><p>여순사건 희생자를 기억하고, 유족의 권리와 명예 회복을 위해 함께합니다.</p><small>사건 설명 참고: <a href="https://www.law.go.kr/법령/여순사건법" target="_blank" rel="noopener">여수·순천 10·19사건 특별법</a></small><small>© 여순사건광양유족회</small></div><a class="to-top" href="#top" aria-label="맨 위로">↑</a></div></footer>
   <script src="script.js"></script>
-  <script src="home.js"></script>
+  <script src="home.js?v=2"></script>
 </body>
 </html>
 

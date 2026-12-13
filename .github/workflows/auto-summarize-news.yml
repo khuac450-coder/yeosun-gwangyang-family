@@ -1,0 +1,42 @@
+name: 10.19 뉴스 AI 자동 요약
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/yeosun-news.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: summarize-yeosun-news
+  cancel-in-progress: false
+
+jobs:
+  summarize:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v4
+
+      - name: 기사 본문 요약 생성
+        env:
+          NEWS_SUMMARY_WORKER_URL: ${{ secrets.NEWS_SUMMARY_WORKER_URL }}
+          NEWS_SUMMARY_WORKER_TOKEN: ${{ secrets.NEWS_SUMMARY_WORKER_TOKEN }}
+        run: python .github/scripts/summarize-news.py
+
+      - name: 요약문을 뉴스 기록에 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/yeosun-news.json
+          if git diff --cached --quiet; then
+            echo "저장할 새 요약문이 없습니다."
+          else
+            git commit -m "10·19 뉴스 기사 요약 자동 등록"
+            git push
+          fi
+

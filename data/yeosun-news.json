@@ -1,28 +1,18 @@
 [
   {
-    "slug": "제각각인 국가폭력 보상 체계…학계·법조계 \"통합 특별법 제정 시급\"",
-    "title": "제각각인 국가폭력 보상 체계…학계·법조계 \"통합 특별법 제정 시급\"",
-    "date": "2026-12-11",
-    "publisher": "전남일보",
-    "sourceUrl": "https://v.daum.net/v/20261211182808992",
-    "summary": "\n",
-    "body": "\n",
-    "aiSummary": false,
-    "relatedNews": [
-      {
-        "title": "대법 “소멸시효 지난 여순사건 유족도 국가배상 청구 가능”",
-        "publisher": "서울경제",
-        "date": "2026-12-13",
-        "url": "https://v.daum.net/v/20261122090203399"
-      }
-    ]
-  },
-  {
     "slug": "대법 “소멸시효 지난 여순사건 유족도 국가배상 청구 가능”",
     "title": "대법 “소멸시효 지난 여순사건 유족도 국가배상 청구 가능”",
     "date": "2026-11-22",
     "publisher": "서울경제",
     "sourceUrl": "https://v.daum.net/v/20261122090203399",
+    "aiSummary": false
+  },
+  {
+    "slug": "통합특별시, 여순사건 희생자·유족 지원 강화 모색",
+    "title": "통합특별시, 여순사건 희생자·유족 지원 강화 모색",
+    "date": "2026-12-04",
+    "publisher": "노컷뉴스",
+    "sourceUrl": "https://v.daum.net/v/20261204162100658",
     "aiSummary": false
   }
 ]

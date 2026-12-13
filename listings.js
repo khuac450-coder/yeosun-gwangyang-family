@@ -14,16 +14,20 @@ const contentSlug = item => {
   return `${String(item.date||'content').trim()}-${String(item.title||'untitled').trim()}`;
 };
 const listingSettings = {
-  activity:{source:'data/activities.json',category:'category',title:'title',search:['title','summary','body','category'],headers:['번호','분류','제목','등록일'],empty:'등록된 활동 소식이 없습니다.',link:item=>`activity.html?slug=${encodeURIComponent(contentSlug(item))}`},
-  post:{source:'data/posts.json',category:'category',title:'title',search:['title','body','category','author'],headers:['번호','분류','제목','작성자','등록일'],empty:'등록된 게시글이 없습니다.',link:item=>`post.html?slug=${encodeURIComponent(contentSlug(item))}`},
+  activity:{source:'data/activities.json',category:'category',title:'title',search:['title','summary','body','category','author'],headers:['번호','제목','작성자','작성일','첨부'],empty:'등록된 활동 소식이 없습니다.',link:item=>`activity.html?slug=${encodeURIComponent(contentSlug(item))}`},
+  post:{source:'data/posts.json',category:'category',title:'title',search:['title','body','category','author'],headers:['번호','제목','작성자','작성일','첨부'],empty:'등록된 게시글이 없습니다.',link:item=>`post.html?slug=${encodeURIComponent(contentSlug(item))}`},
   material:{source:'data/materials.json',category:null,title:'title',search:['title','description'],headers:['번호','자료명','설명','등록일','파일'],empty:'등록된 공개 자료가 없습니다.'}
 };
 function listingRow(kind,item,number){
   const settings=listingSettings[kind], title=listingEscape(item[settings.title]||'제목 없음');
   const category=listingEscape(item[settings.category]||'소식');
   const date=listingDate(item.date);
-  if(kind==='activity') return `<tr><td data-label="번호" class="row-number">${number}</td><td data-label="분류"><span class="list-category">${category}</span></td><td data-label="제목" class="row-title"><a href="${settings.link(item)}">${title}</a>${item.summary?`<small>${listingEscape(item.summary)}</small>`:''}</td><td data-label="등록일" class="row-date"><time>${date}</time></td></tr>`;
-  if(kind==='post') return `<tr><td data-label="번호" class="row-number">${number}</td><td data-label="분류"><span class="list-category">${category}</span></td><td data-label="제목" class="row-title"><a href="${settings.link(item)}">${title}</a></td><td data-label="작성자">${listingEscape(item.author||'유족회')}</td><td data-label="등록일" class="row-date"><time>${date}</time></td></tr>`;
+  if(kind==='activity'||kind==='post'){
+    const attachment=safeFilePath(item.attachment);
+    const description=kind==='activity'&&item.summary?`<small>${listingEscape(item.summary)}</small>`:'';
+    const attachmentCell=attachment?`<a class="attachment-icon" href="${listingEscape(attachment)}" target="_blank" rel="noopener" aria-label="첨부파일 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.75h7l4 4v12.5H7z"/><path d="M14 3.75v4h4M9.5 12h6M9.5 15.5h6"/></svg></a>`:'<span class="attachment-none">—</span>';
+    return `<tr><td data-label="번호" class="row-number">${number}</td><td data-label="제목" class="row-title"><a href="${settings.link(item)}">${title}</a>${description}</td><td data-label="작성자" class="row-author">${listingEscape(item.author||'유족회')}</td><td data-label="작성일" class="row-date"><time>${date}</time></td><td data-label="첨부" class="row-attachment">${attachmentCell}</td></tr>`;
+  }
   const file=safeFilePath(item.file);
   return `<tr><td data-label="번호" class="row-number">${number}</td><td data-label="자료명" class="row-title">${file?`<a href="${listingEscape(file)}" target="_blank" rel="noopener" download>${title}</a>`:title}</td><td data-label="설명" class="row-description">${listingEscape(item.description||'')}</td><td data-label="등록일" class="row-date"><time>${date}</time></td><td data-label="파일">${file?`<a class="download-link" href="${listingEscape(file)}" target="_blank" rel="noopener" download>내려받기 <span aria-hidden="true">↓</span></a>`:'—'}</td></tr>`;
 }
